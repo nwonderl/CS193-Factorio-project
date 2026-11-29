@@ -47,7 +47,7 @@ async def getAllItems(interaction: discord.Interaction):
       reader = csv.reader(recipes_file)
       message = ""
       for row in reader:
-        message = message + row
+        message = message + row[0]
       await interaction.response.send_message(message)
 
 bot.run("Bot Token")
