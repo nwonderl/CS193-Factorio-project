@@ -45,7 +45,7 @@ async def getAllItems(interaction: discord.Interaction):
   #opens the file and sends all of the recipe names
   with open(file_path, mode="r", encoding="utf-8") as recipes_file:
       reader = csv.reader(recipes_file)
-    await interaction.response.send_message("Recipes")
+      await interaction.response.send_message("Recipes")
       for row in reader:
         await interaction.followup.send(row[0])
 bot.run("Bot Token")
