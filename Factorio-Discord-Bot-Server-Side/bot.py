@@ -10,13 +10,30 @@ intents.message_content = True
 #initializes the bot with the previous intents
 bot = commands.Bot(command_prefix="!", intents=intents)
 
+#creates a folder for the recipes on the computer running the bot
+os.makedirs("factorio_discord_bot_recipe", exist_ok=True)
+
 #command to send the bot the updated csv file of recipes.
-@tree.command(name="update",discription="update the bot to have the current csv file of recipes")
+@tree.command(name="update",description="update the bot to have the current csv file of recipes")
 async def update(interaction: discord.Interaction file: discord.Attachment):
-  #checks if the file is a csv file.
-  if not file.filename.endswith(".csv")
+
+  #checks if the file is a csv file named recipes.csv.
+  if not file.filename.endswith("recipes.csv")
     await interaction.response.send_message("Correct Format: \update recipes.csv")
     return
 
+  #creates a path to the "Factorio_bot_recipe" folder and saves the recipes csv using it
+  file_path = os.path.join("factorio_discord_bot_recipe", file.filename)
+  await file.save(file_path)
+
+#command that goes through all of recipes.csv and lists the name of all items
+@tree.command(name="getAllItems",description="returns all names of recipes the bot has saved")
+async def getAllItems(interaction: discord.Interaction)
+
+  #creates a file path to recipes.csv and checks that the path is found
+  file_path = os.path.join("factorio_discord_bot_recipe", "recipes.csv)
+  if not os.path.exists(file_path)
+    await interaction.response.send_message("Couldn't find recipes.csv")
+    return
   
   
