@@ -65,7 +65,7 @@ async def calculateitem(interaction: discord.Interaction, item: str, speed: floa
         num = 0.0
         if ((row[0][row[0].find("Products:"):row[0].find("Ingredients:")].find(" " + item + " ") > -1) and row[0].find("recycling") == -1):
           info = row[0].split()
-          message = "In order to make " + numberofitems + "per second using" + info[0]
+          message = "In order to make " + str(numberofitems) + "per second using" + info[0]
           await interaction.followup.send(message)
 
 bot.run("Bot Token")
