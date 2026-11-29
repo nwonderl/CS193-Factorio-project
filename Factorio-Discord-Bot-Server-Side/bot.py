@@ -19,7 +19,7 @@ os.makedirs("factorio_discord_bot_recipe", exist_ok=True)
 async def update(interaction: discord.Interaction, file: discord.Attachment):
 
   #checks if the file is a csv file named recipes.csv.
-  if not file.filename.endswith("recipes.csv")
+  if not file.filename.endswith("recipes.csv"):
     await interaction.response.send_message("Correct Format: \update recipes.csv")
     return
 
@@ -33,11 +33,11 @@ async def getAllItems(interaction: discord.Interaction)
 
   #creates a file path to recipes.csv and checks that the path is found
   file_path = os.path.join("factorio_discord_bot_recipe", "recipes.csv")
-  if not os.path.exists(file_path)
+  if not os.path.exists(file_path):
     await interaction.response.send_message("Couldn't find recipes.csv")
     return
   
-  with open(file_path, mode="r", encodings="utf-8") as recipes_file
+  with open(file_path, mode="r", encodings="utf-8") as recipes_file:
       reader = csv.reader(recipes_file)
       for row in reader
         await interaction.response.send_message(row)
