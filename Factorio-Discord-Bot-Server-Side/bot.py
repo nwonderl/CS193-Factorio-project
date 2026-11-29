@@ -14,7 +14,7 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 os.makedirs("factorio_discord_bot_recipe", exist_ok=True)
 
 #command to send the bot the updated csv file of recipes.
-@tree.command(name="update",description="update the bot to have the current csv file of recipes")
+@bot.tree.command(name="update",description="update the bot to have the current csv file of recipes")
 async def update(interaction: discord.Interaction, file: discord.Attachment):
 
   #checks if the file is a csv file named recipes.csv.
@@ -27,7 +27,7 @@ async def update(interaction: discord.Interaction, file: discord.Attachment):
   await file.save(file_path)
 
 #command that goes through all of recipes.csv and lists the name of all items
-@tree.command(name="getAllItems",description="returns all names of recipes the bot has saved")
+@bot.tree.command(name="getAllItems",description="returns all names of recipes the bot has saved")
 async def getAllItems(interaction: discord.Interaction):
 
   #creates a file path to recipes.csv and checks that the path is found
