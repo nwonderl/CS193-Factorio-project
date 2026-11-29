@@ -46,8 +46,16 @@ async def getallItems(interaction: discord.Interaction):
   with open(file_path, mode="r", encoding="utf-8") as recipes_file:
       reader = csv.reader(recipes_file)
       await interaction.response.send_message("Recipes")
+      message = ""
+      i = 0
       for row in reader:
-        await interaction.followup.send(row[0])
+        if ( i == 5):
+          await interaction.followup.send(message)
+          message = ""
+          i = 0
+        message = message + row[0] + "\n"
+        i = i+1
+      await interaction.followup.send(message)
 
 @bot.tree.command(name="calculateitem", description="calculates the number of buildings required to craft a number of items/second")
 async def calculateitem(interaction: discord.Interaction, item: str, speed: float, numberofitems: float):
