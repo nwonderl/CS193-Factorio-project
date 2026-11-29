@@ -53,7 +53,7 @@ async def getallItems(interaction: discord.Interaction):
           await interaction.followup.send(message)
           message = ""
           i = 0
-        if (row[0].find("recycle") == -1):
+        if (row[0].find("recycling") == -1):
           message = message + row[0] + "\n"
           i = i+1
       await interaction.followup.send(message)
