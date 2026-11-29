@@ -69,7 +69,7 @@ async def calculateitem(interaction: discord.Interaction, item: str, speed: floa
           i = 1
           while(info[i].find("ingredient") == -1):
                 if (info[i] == item):
-                  message = message + ((numberofitems*info[len(info)-1])/(float(info[i+1])*speed) + " buildings"
+                  message = message + ((numberofitems*info[len(info)-1])/(float(info[i+1])*speed)) + " buildings"
                 i = i+1
           await interaction.followup.send(message)
 
