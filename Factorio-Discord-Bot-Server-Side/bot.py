@@ -34,7 +34,7 @@ async def update(interaction: discord.Interaction, file: discord.Attachment):
 
 #command that goes through all of recipes.csv and lists the name of all items
 @bot.tree.command(name="getallitems",description="returns all names of recipes the bot has saved")
-async def getAllItems(interaction: discord.Interaction):
+async def getallItems(interaction: discord.Interaction):
 
   #creates a file path to recipes.csv and checks that the path is found
   file_path = os.path.join("factorio_discord_bot_recipe", "recipes.csv")
@@ -48,4 +48,21 @@ async def getAllItems(interaction: discord.Interaction):
       await interaction.response.send_message("Recipes")
       for row in reader:
         await interaction.followup.send(row[0])
+
+@bot.tree.command(name="calculateitem", description="calculates the number of buildings required to craft a number of items/second")
+async def calculateitem(interaction: discord.Interaction, item: str):
+  #creates a file path to recipes.csv and checks that the path is found
+  file_path = os.path.join("factorio_discord_bot_recipe", "recipes.csv")
+  if not os.path.exists(file_path):
+    await interaction.response.send_message("Couldn't find recipes.csv")
+    return
+
+  #opens the file and checks for the item in the recipe list
+  with open(file_path, mode="r", encoding="utf-8") as recipes_file:
+      reader = csv.reader(recipes_file)
+      await interaction.response.send_message("Recipes")
+      for row in reader:
+        if (row[0].find(item)):
+          await interaction.followup.send(row[0])
+
 bot.run("Bot Token")
