@@ -13,6 +13,11 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 #creates a folder for the recipes on the computer running the bot
 os.makedirs("factorio_discord_bot_recipe", exist_ok=True)
 
+#syncronizes bot with discord
+@bot.event
+async def on_ready():
+  await bot.tree.sync()
+
 #command to send the bot the updated csv file of recipes.
 @bot.tree.command(name="update",description="update the bot to have the current csv file of recipes")
 async def update(interaction: discord.Interaction, file: discord.Attachment):
