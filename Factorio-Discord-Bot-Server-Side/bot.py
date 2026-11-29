@@ -50,7 +50,7 @@ async def getallItems(interaction: discord.Interaction):
         await interaction.followup.send(row[0])
 
 @bot.tree.command(name="calculateitem", description="calculates the number of buildings required to craft a number of items/second")
-async def calculateitem(interaction: discord.Interaction, item: str, speed: float, numberOfItems: int):
+async def calculateitem(interaction: discord.Interaction, item: str, speed: float, numberOfItems: float):
   #creates a file path to recipes.csv and checks that the path is found
   file_path = os.path.join("factorio_discord_bot_recipe", "recipes.csv")
   if not os.path.exists(file_path):
@@ -64,10 +64,8 @@ async def calculateitem(interaction: discord.Interaction, item: str, speed: floa
       for row in reader:
         num = 0.0f
         if ((row[0][row[0].find("Products:"):row[0].find("Ingredients:")].find(" " + item + " ") > -1) and row[0].find("recycling") == -1):
-          message = ""
           info = row[0].split()
-          for section in info:
-            if (section.find(item) > -1)
-              (section + 1)
+          message = "In order to make " + numberOfItems + "per second using" + info[0]
+          await interaction.followup.send(message)
 
 bot.run("Bot Token")
