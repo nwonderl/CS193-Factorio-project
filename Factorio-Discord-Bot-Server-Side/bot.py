@@ -16,7 +16,7 @@ os.makedirs("factorio_discord_bot_recipe", exist_ok=True)
 
 #command to send the bot the updated csv file of recipes.
 @tree.command(name="update",description="update the bot to have the current csv file of recipes")
-async def update(interaction: discord.Interaction file: discord.Attachment):
+async def update(interaction: discord.Interaction, file: discord.Attachment):
 
   #checks if the file is a csv file named recipes.csv.
   if not file.filename.endswith("recipes.csv")
