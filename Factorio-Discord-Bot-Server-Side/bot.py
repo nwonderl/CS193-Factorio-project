@@ -40,10 +40,13 @@ async def getAllItems(interaction: discord.Interaction):
   if not os.path.exists(file_path):
     await interaction.response.send_message("Couldn't find recipes.csv")
     return
-  
+
+  #opens the file and sends all of the recipe names
   with open(file_path, mode="r", encoding="utf-8") as recipes_file:
       reader = csv.reader(recipes_file)
+      message = ""
       for row in reader:
-        await interaction.response.send_message(row)
+        message = message + row
+      await interaction.response.send_message(message)
 
 bot.run("Bot Token")
