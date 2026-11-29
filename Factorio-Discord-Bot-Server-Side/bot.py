@@ -1,5 +1,6 @@
 import os
 import discord
+import csv
 from dotenv import load_dotenv
 from discord.ext import commands
 
@@ -36,4 +37,9 @@ async def getAllItems(interaction: discord.Interaction)
     await interaction.response.send_message("Couldn't find recipes.csv")
     return
   
-  
+  with open(file_path, mode="r", encodings="utf-8") as recipes_file
+      reader = csv.reader(recipes_file)
+      for row in reader
+        await interaction.response.send_message(row)
+
+bot.run("Bot Token")
