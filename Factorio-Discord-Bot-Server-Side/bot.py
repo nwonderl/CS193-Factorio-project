@@ -53,8 +53,9 @@ async def getallItems(interaction: discord.Interaction):
           await interaction.followup.send(message)
           message = ""
           i = 0
-        message = message + row[0] + "\n"
-        i = i+1
+        if (row[0].find("recycle") == -1)
+          message = message + row[0] + "\n"
+          i = i+1
       await interaction.followup.send(message)
 
 @bot.tree.command(name="calculateitem", description="calculates the number of buildings required to craft a number of items/second")
