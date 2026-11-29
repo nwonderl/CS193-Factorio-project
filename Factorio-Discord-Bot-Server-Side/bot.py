@@ -32,7 +32,7 @@ async def update(interaction: discord.Interaction file: discord.Attachment):
 async def getAllItems(interaction: discord.Interaction)
 
   #creates a file path to recipes.csv and checks that the path is found
-  file_path = os.path.join("factorio_discord_bot_recipe", "recipes.csv)
+  file_path = os.path.join("factorio_discord_bot_recipe", "recipes.csv")
   if not os.path.exists(file_path)
     await interaction.response.send_message("Couldn't find recipes.csv")
     return
