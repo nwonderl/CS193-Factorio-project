@@ -30,6 +30,7 @@ async def update(interaction: discord.Interaction, file: discord.Attachment):
   #creates a path to the "Factorio_bot_recipe" folder and saves the recipes csv using it
   file_path = os.path.join("factorio_discord_bot_recipe", file.filename)
   await file.save(file_path)
+  await interaction.response.send_message("Saved File")
 
 #command that goes through all of recipes.csv and lists the name of all items
 @bot.tree.command(name="getallitems",description="returns all names of recipes the bot has saved")
