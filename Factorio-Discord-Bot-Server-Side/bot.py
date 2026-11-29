@@ -27,7 +27,7 @@ async def update(interaction: discord.Interaction, file: discord.Attachment):
   await file.save(file_path)
 
 #command that goes through all of recipes.csv and lists the name of all items
-@bot.tree.command(name="getAllItems",description="returns all names of recipes the bot has saved")
+@bot.tree.command(name="getallitems",description="returns all names of recipes the bot has saved")
 async def getAllItems(interaction: discord.Interaction):
 
   #creates a file path to recipes.csv and checks that the path is found
