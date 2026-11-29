@@ -47,3 +47,4 @@ get the bot to do said math with each subsequent ingredient in the recipe []
 Demo
 https://www.youtube.com/watch?v=v6tSQgjM3Rk
 
+its worth adding that most of the schedule objectives were covered in the process of creating the bot, so I added in the recipe finder function to show that I can handle pull requests.
