@@ -20,7 +20,7 @@ async def update(interaction: discord.Interaction, file: discord.Attachment):
 
   #checks if the file is a csv file named recipes.csv.
   if not file.filename.endswith("recipes.csv"):
-    await interaction.response.send_message("Correct Format: \update recipes.csv")
+    await interaction.response.send_message("Correct Format: /update recipes.csv")
     return
 
   #creates a path to the "Factorio_bot_recipe" folder and saves the recipes csv using it
