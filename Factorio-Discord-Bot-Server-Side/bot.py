@@ -58,6 +58,7 @@ async def getallItems(interaction: discord.Interaction):
           i = i+1
       await interaction.followup.send(message)
 
+#command to calculate how many buildings are required to make a number of items/second based on user input item, speed, and number
 @bot.tree.command(name="calculateitem", description="calculates the number of buildings required to craft a number of items/second")
 async def calculateitem(interaction: discord.Interaction, item: str, speed: float, numberofitems: float):
   #creates a file path to recipes.csv and checks that the path is found
