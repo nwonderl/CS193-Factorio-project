@@ -83,4 +83,17 @@ async def calculateitem(interaction: discord.Interaction, item: str, speed: floa
                 i = i+1
           await interaction.followup.send(message)
 
+#gets the recipes that contain the item
+async def calculateitem(interaction: discord.Interaction, item: str, speed: float, numberofitems: float):
+  #creates a file path to recipes.csv and checks that the path is found
+  file_path = os.path.join("factorio_discord_bot_recipe", "recipes.csv")
+  if not os.path.exists(file_path):
+    await interaction.response.send_message("Couldn't find recipes.csv")
+    return
+
+  #opens the file and checks for the item in the recipe list
+  with open(file_path, mode="r", encoding="utf-8") as recipes_file:
+      reader = csv.reader(recipes_file)
+  
+
 bot.run("Bot Token")
