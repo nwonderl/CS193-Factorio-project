@@ -62,7 +62,7 @@ async def calculateitem(interaction: discord.Interaction, item: str):
       reader = csv.reader(recipes_file)
       await interaction.response.send_message("Recipes")
       for row in reader:
-        if (row[0][row[0].find("Products:"):row[0].find("Ingredients:")].find(" " + item + " ") > -1):
+        if ((row[0][row[0].find("Products:"):row[0].find("Ingredients:")].find(" " + item + " ") > -1) && row[0].find("recycling") == -1):
           await interaction.followup.send(row[0])
 
 bot.run("Bot Token")
